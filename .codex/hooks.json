@@ -1,0 +1,41 @@
+{
+  "description": "Obrit 공유 훅. 스크립트 원본은 .agents/hooks/이고 .claude/settings.json과 같은 스크립트를 쓴다.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/hooks/session_start.py\"",
+            "statusMessage": "git hook 설치 확인"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/hooks/guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/hooks/stop_ktlint_format.py\"",
+            "statusMessage": "ktlintFormat 적용",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -70,8 +70,15 @@ ktlint {
 	}
 }
 
+// 문서 링크·지도·스킬 심링크 검사 (scripts/harness/check_docs.py)
+tasks.register('checkDocs', Exec) {
+	group = 'verification'
+	description = 'Checks doc links, docs/index.md reachability, and skill symlinks'
+	commandLine 'python3', "$rootDir/scripts/harness/check_docs.py"
+}
+
 tasks.named('check') {
-	dependsOn 'ktlintCheck'
+	dependsOn 'ktlintCheck', 'checkDocs'
 }
 
 tasks.named('test') {
@@ -82,7 +89,7 @@ tasks.named('test') {
 tasks.register('harness') {
 	dependsOn 'check'
 	group = 'verification'
-	description = 'Runs all harness validations (ktlint + ArchUnit + tests)'
+	description = 'Runs all harness validations (ktlint + ArchUnit + tests + docs)'
 }
 
 // Git Hooks 설치는 명시적인 로컬 개발 환경 설정으로만 수행한다.

@@ -3,7 +3,7 @@
 ## 사용법
 
 새로운 기능을 구현할 때 아래 순서를 따른다.
-Claude Code에서는 `/dev-plan {기능명}` 스킬을 사용하면 이 순서가 자동 적용된다.
+`dev-plan` 스킬을 사용하면 이 순서가 자동 적용된다.
 
 ## 구현 순서
 
@@ -51,7 +51,7 @@ Claude Code에서는 `/dev-plan {기능명}` 스킬을 사용하면 이 순서�
 
 ## 개발 문서 상태 관리
 
-`docs/plans/` 디렉토리에 기능별 개발 문서가 생성된다.
+`docs/features/` 아래에 기능별 개발 문서가 생성된다.
 
 ### 상태 아이콘
 - 🔴 대기 (pending)
@@ -59,4 +59,4 @@ Claude Code에서는 `/dev-plan {기능명}` 스킬을 사용하면 이 순서�
 - 🟢 완료 (done)
 
 ### 문서 위치
-`docs/plans/YYYY-MM-DD-{기능명}.md`
+`docs/features/{이슈번호}-{주제}/00-design.md`
