@@ -13,6 +13,13 @@
 | 훅·스킬·검사·CI | [하네스 구조](architecture/harness.md) | [harness-update 스킬](../.agents/skills/harness-update/SKILL.md) |
 | 클라이언트와 맞춘 API 변경 | [알림함 API 변경](notification-inbox-api.md) | |
 
+## 문서의 역할과 이름
+
+- `architecture/`: 현재 구조와 책임 경계
+- `conventions/`: 코드 작성 규칙과 기능 구현 순서
+- `features/{이슈번호}-{주제}/`: 기능별 설계와 작업 계획. 개요는 `00-design.md`, 세부 작업은 `01-*.md`부터 쓴다. 계획이므로 구현 여부는 코드로 확인한다. 이슈 번호를 모르면 임의로 만들지 않는다
+- `decisions/{번호}-{주제}.md`: 근거가 확인된 설계 결정(ADR)
+
 ## 아키텍처
 
 - [아키텍처 맵](architecture/MAP.md): 패키지 구조, 요청 흐름, 레이어 책임, 의존성 방향
@@ -29,8 +36,6 @@
 - [002 ArchUnit으로 아키텍처 규칙 강제](decisions/002-archunit-enforcement.md)
 
 ## 기능 문서
-
-기능별 설계는 `features/{이슈번호}-{주제}/`에 둔다. `00-design.md`가 개요이고 `01-*.md`부터 세부 작업이다.
 
 - #179 사용자 저니 지표 수집: [spec](features/179-user-journey/spec.md)
 - #196 라즈베리파이 이전: [설계](features/196-raspberry-pi-migration/00-design.md), [01 Compose·MySQL](features/196-raspberry-pi-migration/01-compose-mysql.md), [02 CI/CD·모니터링](features/196-raspberry-pi-migration/02-ci-cd.md)
