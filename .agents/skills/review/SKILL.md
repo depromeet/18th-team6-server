@@ -11,7 +11,8 @@ description: 브랜치나 워크스페이스 변경을 머지 전에 리뷰할 �
 
 ```bash
 git diff --stat main...HEAD    # 브랜치 리뷰
-git diff --stat                # 커밋 전 워크스페이스 리뷰
+git diff --stat HEAD           # 커밋 전 워크스페이스 리뷰 (staged + unstaged)
+git status --short             # untracked 파일 확인
 ```
 
 PR 의도를 한 줄로 정리한 뒤 파일별 diff를 읽는다. 규칙 원문은 `docs/architecture/MAP.md`, `docs/conventions/CONVENTIONS.md`에 있다.

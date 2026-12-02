@@ -2,7 +2,7 @@
 """하네스 문서 검사. ./gradlew checkDocs(check에 포함)로 실행된다.
 
 1. git이 추적하는 Markdown의 로컬 링크와 #앵커가 실제로 있는가
-2. docs/ 아래 모든 Markdown이 AGENTS.md에서 링크로 도달 가능한가
+2. AGENTS.md가 docs/index.md를 링크하고, docs/ 아래 모든 Markdown이 docs/index.md에서 링크로 도달 가능한가
 3. .agents/skills/<name>마다 .claude/skills/<name> 심링크가 같은 곳을 가리키는가
 4. AGENTS.md가 MAX_AGENTS_LINES 줄 이하인가
 """
@@ -21,7 +21,7 @@ MAX_AGENTS_LINES = 100
 
 LINK = re.compile(r"!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
-FENCE = re.compile(r"^\s*(```|~~~)")
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 INLINE_CODE = re.compile(r"`[^`]*`")
 SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 
@@ -31,14 +31,21 @@ def tracked_files():
     return {p for p in out.decode().split("\0") if p}
 
 
-def strip_code(text):
-    lines, in_fence = [], False
+def strip_code(text, keep_inline=False):
+    """코드 블록을 비운다. 닫는 펜스는 여는 펜스와 같은 문자이고 길이가 같거나 길어야 한다(GFM)."""
+    lines, fence = [], None
     for line in text.splitlines():
-        if FENCE.match(line):
-            in_fence = not in_fence
+        m = FENCE.match(line)
+        if fence is None and m:
+            fence = m.group(1)
             lines.append("")
             continue
-        lines.append("" if in_fence else INLINE_CODE.sub("", line))
+        if fence is not None:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not m.group(2).strip():
+                fence = None
+            lines.append("")
+            continue
+        lines.append(line if keep_inline else INLINE_CODE.sub("", line))
     return lines
 
 
@@ -53,7 +60,7 @@ def anchors(path, cache={}):
     if path not in cache:
         seen, result = {}, set()
         with open(os.path.join(ROOT, path), encoding="utf-8") as f:
-            for line in strip_code(f.read()):
+            for line in strip_code(f.read(), keep_inline=True):
                 m = HEADING.match(line)
                 if not m:
                     continue
@@ -101,14 +108,16 @@ def check_links(md_files, tracked, tracked_dirs):
 
 
 def check_reachability(md_files, graph):
-    reached, queue = {"AGENTS.md"}, deque(["AGENTS.md"])
+    if "docs/index.md" not in graph.get("AGENTS.md", ()):
+        return ["AGENTS.md: docs/index.md 링크 없음"]
+    reached, queue = {"docs/index.md"}, deque(["docs/index.md"])
     while queue:
         for nxt in graph.get(queue.popleft(), ()):
             if nxt not in reached:
                 reached.add(nxt)
                 queue.append(nxt)
     return [
-        f"{p}: AGENTS.md → docs/index.md 링크로 도달할 수 없음 (docs/index.md에 추가)"
+        f"{p}: docs/index.md에서 링크로 도달할 수 없음 (docs/index.md에 추가)"
         for p in sorted(md_files)
         if p.startswith("docs/") and p not in reached
     ]

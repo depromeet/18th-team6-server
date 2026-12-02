@@ -24,7 +24,7 @@ python3 scripts/harness/check_docs.py   # 또는 ./gradlew checkDocs
 기계 검사는 링크만 본다. 내용이 어긋났는지는 직접 확인한다.
 
 - `docs/architecture/MAP.md`의 의존성 규칙 ↔ `src/test/kotlin/**/architecture/ArchitectureRules.kt`
-- `AGENTS.md`의 명령어·경로 ↔ `build.gradle.kts`, `.githooks/`, `.github/workflows/`
+- `AGENTS.md`의 명령어·경로 ↔ `build.gradle`, `.githooks/`, `.github/workflows/`
 - `docs/features/*`의 API·스키마 설명 ↔ 실제 Controller·Entity·마이그레이션
 - 지운 클래스나 설정을 아직 언급하는 문서 (`git grep <이름> -- docs`)
 

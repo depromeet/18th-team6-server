@@ -17,7 +17,10 @@ SECRET_PATTERNS = [
     re.compile(r"(^|/)gha-creds-[^/]*\.json$"),
     re.compile(r"(^|/)firebase-credentials[^/]*\.json$"),
 ]
-FORCE_PUSH = re.compile(r"\bgit\s+push\b[^;&|]*(\s--force(-with-lease)?\b|\s-[a-zA-Z]*f\b|\s\+\S)")
+GIT_GLOBAL_OPTS = r"(?:\s+(?:-[Cc]\s+\S+|--?[\w-]+(?:=\S+)?))*"
+FORCE_PUSH = re.compile(
+    r"\bgit" + GIT_GLOBAL_OPTS + r"\s+push\b[^;&|]*(\s--force(-with-lease)?\b|\s-[a-zA-Z]*f\b|\s\+\S)"
+)
 PATCH_FILE = re.compile(r"^\*\*\* (?:Add|Update|Delete) File: (.+)$", re.MULTILINE)
 
 
@@ -29,8 +32,10 @@ def is_secret(path):
 
 
 def command_paths(command):
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+    lexer.whitespace_split = True
     try:
-        tokens = shlex.split(command, posix=True)
+        tokens = list(lexer)
     except ValueError:
         tokens = command.split()
     for token in tokens:

@@ -20,7 +20,7 @@ def git(*args):
 
 def kotlin_state(root):
     digest = hashlib.sha256(git("diff", "HEAD", "--", *KOTLIN).encode())
-    untracked = git("ls-files", "--others", "--exclude-standard", "--", *KOTLIN).split()
+    untracked = [p for p in git("ls-files", "-z", "--others", "--exclude-standard", "--", *KOTLIN).split("\0") if p]
     for path in sorted(untracked):
         digest.update(path.encode())
         with open(os.path.join(root, path), "rb") as f:
