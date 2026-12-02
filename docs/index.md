@@ -1,8 +1,17 @@
 # Obrit 문서 지도
 
-에이전트와 사람이 문서를 찾는 시작점이다. 문서를 추가·이동하면 여기에 한 줄 추가한다. 빠진 문서가 있으면 `./gradlew checkDocs`가 실패한다.
+`docs/`는 Obrit 서버의 공식 문서 루트이고, 이 파일은 에이전트와 사람이 문서를 찾는 시작점이다. 아래 표에서 알고 싶은 내용에 맞는 문서를 먼저 읽는다. 문서를 추가·이동하면 여기에 한 줄 추가한다. 빠진 문서가 있으면 `./gradlew checkDocs`가 실패한다.
 
 이력은 여기에 쓰지 않는다. 이력은 git과 PR에 남긴다.
+
+| 알고 싶은 내용 | 먼저 읽을 문서 | 자세한 자료 |
+|---|---|---|
+| 레이어 구조와 도메인 간 참조 규칙 | [아키텍처 맵](architecture/MAP.md) | [ADR 001](decisions/001-layered-architecture.md), [ADR 002](decisions/002-archunit-enforcement.md) |
+| Controller·Service·Entity·DTO·테스트 작성 규칙 | [코딩 컨벤션](conventions/CONVENTIONS.md) | |
+| 새 기능의 구현 순서와 설계 문서 위치 | [기능 구현 순서](conventions/EXECUTION_PLAN.md) | [dev-plan 스킬](../.agents/skills/dev-plan/SKILL.md) |
+| 진행 중인 기능의 설계와 작업 | 아래 [기능 문서](#기능-문서)의 `00-design.md` | 같은 폴더의 `01-*.md` |
+| 훅·스킬·검사·CI | [하네스 구조](architecture/harness.md) | [harness-update 스킬](../.agents/skills/harness-update/SKILL.md) |
+| 클라이언트와 맞춘 API 변경 | [알림함 API 변경](notification-inbox-api.md) | |
 
 ## 아키텍처
 
