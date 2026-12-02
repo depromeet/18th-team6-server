@@ -48,7 +48,7 @@ HTTP Response
 - 요청 유효성 검증 (`@Valid`)
 - Service 호출 및 DTO 반환
 - 비즈니스 로직 포함 금지
-- 같은 도메인의 `controller`, `service`, `dto`와 `global` 패키지만 참조
+- 같은 도메인의 `controller`, `dto`, 같은·다른 도메인의 `service`, `global` 패키지만 참조
 
 ### Service
 - 비즈니스 로직 수행
@@ -82,10 +82,11 @@ Controller → Service → Repository
 
 - 의존성은 항상 **안쪽(도메인)** 방향으로 흐른다
 - Entity는 어떤 레이어에도 의존하지 않는다
-- Controller는 같은 도메인의 `controller/service/dto`와 `global`만 참조한다
-- Service는 같은 도메인의 `service/entity/repository/dto`, 다른 도메인의 `service`, `global`만 참조한다
-- 도메인 간 참조는 `service`를 통해 수행하되, enum/value object는 공유 도메인 타입으로 직접 참조할 수 있다
+- Controller는 같은 도메인의 `controller/dto`, 같은·다른 도메인의 `service`, `global`만 참조한다
+- Service는 같은 도메인의 `service/entity/repository/dto/client`, 다른 도메인의 `service/repository`, `global`만 참조한다
+- 도메인 간 참조는 `service`(Service는 `repository`도)를 통해 수행하되, enum/value object는 공유 도메인 타입으로 직접 참조할 수 있다
 - DTO는 JPA Entity/일반 도메인 모델을 직접 참조하지 않는다. enum/value object는 참조할 수 있다
 - DTO ↔ Entity 변환은 Service 레이어에서 수행한다
 - Controller는 다른 도메인의 Controller를 직접 호출하지 않는다
-- 도메인 간 통신은 Service를 통해서만 한다. 단, enum/value object 참조는 통신으로 보지 않는다
+
+공유 가능한 enum/value object는 `entity` 패키지의 `enum class`, `value class`, `@Embeddable`, 이름이 `*Value`·`*ValueObject`·`*Snapshot`·`*Projection`·`*View`인 타입이다. 그 밖의 `data class`와 엔티티는 포함하지 않는다. 이 규칙은 ArchUnit(`src/test/kotlin/.../architecture/ArchitectureRules.kt`)이 강제하며, 둘이 다르면 ArchUnit이 기준이다.

@@ -15,7 +15,7 @@ python3 scripts/harness/check_docs.py   # 또는 ./gradlew checkDocs
 - git이 추적하는 Markdown의 로컬 링크와 `#앵커`가 실제로 있는가
 - `docs/` 아래 모든 Markdown이 `AGENTS.md` → `docs/index.md` 링크로 도달 가능한가
 - `.agents/skills/*`마다 `.claude/skills/<name>` 심링크가 있고 같은 곳을 가리키는가
-- `AGENTS.md`가 150줄 이하인가
+- `AGENTS.md`가 100줄 이하인가
 
 실패 메시지의 파일과 링크를 고치고 다시 실행한다. 새 문서는 `docs/index.md`의 알맞은 섹션에 한 줄로 추가한다.
 

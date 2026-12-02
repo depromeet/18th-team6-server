@@ -30,7 +30,7 @@ FEEDBACK (검사)
 ## 지침과 스킬
 
 - `AGENTS.md`가 원본이다. Codex는 이 파일을 직접 읽고, Claude Code는 `CLAUDE.md`의 `@AGENTS.md`로 같은 내용을 읽는다. 두 도구용 지침을 따로 관리하지 않는다.
-- `AGENTS.md`는 150줄 이하로 유지한다(checkDocs가 검사). 세부 내용은 `docs/`에 두고 링크한다.
+- `AGENTS.md`는 100줄 이하의 지도로 유지한다(checkDocs가 검사). 모든 작업에 필요한 절차와 검사가 잡지 못하는 규칙만 두고, 세부 내용은 `docs/`에 둔 뒤 링크한다. ArchUnit·ktlint가 강제하는 규칙은 다시 적지 않는다.
 - 스킬 원본은 `.agents/skills/<name>/SKILL.md`다. `.claude/skills/<name>`은 `../../.agents/skills/<name>` 심링크다.
 - 스킬 description은 1~2문장으로 쓴다. 두 도구 모두 모든 스킬의 description을 컨텍스트에 올리므로 길면 다른 스킬이 밀려난다.
 - 개인 스킬(학습 노트 등)은 저장소가 아니라 `~/.agents/skills`, `~/.claude/skills`에 둔다.
