@@ -64,11 +64,11 @@
 
 세부는 각 스펙에 적는다.
 
-1. **소모품 등록·편집** ([01](../features/198-prd-v2.1-alignment/01-item-registration.md)): 구간 선택 삭제, 마지막 교체일 읽기 전용, 사용자 소모품 90일·공용 아이콘, 영수증 추천 주기 정리.
-2. **카테고리** ([02](../features/198-prd-v2.1-alignment/02-category-group.md)): `category_groups` 테이블과 `categories.category_group_id`, 탭 목록 API, 사용자 소모품의 '사용자' 카테고리 자동 배정.
-3. **알림 설정** ([03](../features/198-prd-v2.1-alignment/03-notification-settings.md)): 사용자 설정 단순화, 기존 사용자 상태 보존 마이그레이션, 신규 사용자 기본 꺼짐.
-4. **알림 일정과 사유 결합** ([04](../features/198-prd-v2.1-alignment/04-notification-schedule.md)): 사전·당일·지연 스텝, 여분 부족 결합, 문구와 라벨, 어드민 설정 화면.
-5. **사용자별 발송 시각** ([05](../features/198-prd-v2.1-alignment/05-user-dispatch-time.md)): 기본 09:00, 저장된 시각 반영, 매분 실행, 당일 중복 방지와 실패 재시도.
+1. **소모품 등록·편집** ([01](01-item-registration.md)): 구간 선택 삭제, 마지막 교체일 읽기 전용, 사용자 소모품 90일·공용 아이콘, 영수증 추천 주기 정리.
+2. **카테고리** ([02](02-category-group.md)): `category_groups` 테이블과 `categories.category_group_id`, 탭 목록 API, 사용자 소모품의 '사용자' 카테고리 자동 배정.
+3. **알림 설정** ([03](03-notification-settings.md)): 사용자 설정 단순화, 기존 사용자 상태 보존 마이그레이션, 신규 사용자 기본 꺼짐.
+4. **알림 일정과 사유 결합** ([04](04-notification-schedule.md)): 사전·당일·지연 스텝, 여분 부족 결합, 문구와 라벨, 어드민 설정 화면.
+5. **사용자별 발송 시각** ([05](05-user-dispatch-time.md)): 기본 09:00, 저장된 시각 반영, 매분 실행, 당일 중복 방지와 실패 재시도.
 
 ## 5. 스펙 분할과 순서
 
